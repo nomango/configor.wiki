@@ -1,6 +1,6 @@
 # Overview
 
-- **Quick start** ( en | [zh](zh-Quick-start) )
+- **Quick start** ( en | [zh]((zh)-Quick-start.md) )
 - Examples ( en | [zh](zh-Examples) )
 
 # Features
