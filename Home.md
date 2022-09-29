@@ -1,3 +1,3 @@
 Welcome to the configor wiki!
 
-[asdf](./Serialization)
+[Quick start](zh/Quick-Start)
