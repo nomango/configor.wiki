@@ -41,7 +41,7 @@ json::value obj = json::object{
 
 // 构造更复杂的对象
 json::value obj2 = json::object{
-    { "nul", nullptr },
+    { "null", nullptr },
     { "number", 1 },
     { "float", 1.3 },
     { "boolean", false },
