@@ -15,9 +15,9 @@ using namespace configor;
 
 ```cpp
 json::value j;
-j["number"] = 1;
+j["integer"] = 1;
 j["float"] = 1.5;
-j["string"] = "this is a string";
+j["string"] = "something";
 j["boolean"] = true;
 j["user"]["id"] = 10;
 j["user"]["name"] = "Nomango";
@@ -31,22 +31,18 @@ json::value arr = json::array{ 1, 2, 3 };
 
 // 构造对象
 json::value obj = json::object{
-    {
-        "user", json::object{
-            { "id", 10 },
-            { "name", "Nomango" }
-        }
-    }
+    { "id", 10 },
+    { "name", "Nomango" }
 };
 
 // 构造更复杂的对象
-json::value obj2 = json::object{
+json::value j2 = json::object{
     { "null", nullptr },
-    { "number", 1 },
+    { "integer", 1 },
     { "float", 1.3 },
-    { "boolean", false },
-    { "string", "中文测试" },
-    { "array", json::array{ 1, 2, true, 1.4 } },
+    { "boolean", true },
+    { "string", "something" },
+    { "array", json::array{ 1, 2 } },
     { "object", json::object{
         { "key", "value" },
         { "key2", "value2" },
@@ -54,12 +50,11 @@ json::value obj2 = json::object{
 };
 ```
 
-## 序列化
-
-快速完成自定义类型与 JSON 转换
+## 类型转换与序列化
 
 ```cpp
-struct User {
+struct User
+{
     std::string name;
     int age;
 
@@ -67,8 +62,19 @@ struct User {
     CONFIGOR_BIND(json::value, User, REQUIRED(name), OPTIONAL(age))
 };
 
-// User 转换到 json
+// User -> json
 json::value j = User{"John", 18};
-// json 转换到 User
+// json -> User
 User u = json::object{{"name", "John"}, {"age", 18}};
+
+// User -> string
+std::string str = json::dump(User{"John", 18});
+// string -> User
+User u = json::parse("{\"name\": \"John\", \"age\": 18}");
+
+// User -> stream
+std::cout << json::wrap(User{"John", 18});
+// stream -> User
+User u;
+std::cin >> json::wrap(u);
 ```
