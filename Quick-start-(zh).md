@@ -58,7 +58,7 @@ struct User
     std::string name;
     int age;
 
-    // 一行代码完成字段绑定
+    // 将自定义类型绑定到 configor
     CONFIGOR_BIND(json::value, User, REQUIRED(name), OPTIONAL(age))
 };
 
