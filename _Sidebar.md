@@ -1,16 +1,16 @@
 # Overview
 
-- **Quick start** ([zh](zh/Quick-start.md))
-- Examples ([zh](zh/Examples.md))
+- **Quick start** ([zh](zh/Quick-start))
+- Examples ([zh](zh/Examples))
 
 # Features
 
-- Value operation ([zh](zh/Value-operation.md))
-- Serialization ([zh](zh/Serialization.md))
-- Custom conversion ([zh](zh/Custom-conversion.md))
-- Encoding support ([zh](zh/Encoding-support.md))
+- Value operation ([zh](zh/Value-operation))
+- Serialization ([zh](zh/Serialization))
+- Custom conversion ([zh](zh/Custom-conversion))
+- Encoding support ([zh](zh/Encoding-support))
 
 # Other
 
-- Q&A ([zh](zh/Q%26A.md))
-- Advanced ([zh](zh/Advanced.md))
+- Q&A ([zh](zh/Q%26A))
+- Advanced ([zh](zh/Advanced))
