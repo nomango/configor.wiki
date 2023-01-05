@@ -46,7 +46,9 @@ public:
 };
 ```
 
-宽字符类型转换时，必须指定 L 开头的字段名
+### 宽字符类型绑定
+
+绑定宽字符类型的字段时，必须指定 L 开头的字段名
 
 ```cpp
 class User
@@ -58,6 +60,24 @@ private:
 public:
     // 绑定到 wjson 类型，使用 L 开头的宽字符字段名
     CONFIGOR_BIND(wjson::value, User, REQUIRED(user_id, L"user_id"), OPTIONAL(user_name, L"user_name"));
+};
+```
+
+为了方便，可以自定义一个转换宏，例如
+
+```cpp
+#define WREQUIRED(field) REQUIRED(field, L ## #field)
+#define WOPTIONAL(field) OPTIONAL(field, L ## #field)
+
+class User
+{
+private:
+    int user_id;
+    std::wstring user_name;
+
+public:
+    // 绑定到 wjson 类型，使用 WREQUIRED 和 WOPTIONAL
+    CONFIGOR_BIND(wjson::value, User, WREQUIRED(user_id), WOPTIONAL(user_name));
 };
 ```
 
