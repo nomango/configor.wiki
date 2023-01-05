@@ -9,9 +9,9 @@ struct User
     std::string user_name;
 
     CONFIGOR_BIND(
-        json::value, User,              // 将 User 类绑定到 json
-        CONFIGOR_REQUIRED(user_id),     // user_id 字段必填，空值会引发异常
-        CONFIGOR_OPTIONAL(user_name)    // user_name 字段非必填，空值会被忽略
+        json::value, User,     // 将 User 类绑定到 json
+        REQUIRED(user_id),     // user_id 字段必填，空值会引发异常
+        OPTIONAL(user_name)    // user_name 字段非必填，空值会被忽略
     );
 };
 ```
@@ -26,12 +26,12 @@ private:
     std::string user_name;
 
 public:
-    // 绑定私有字段，支持 REQUIRED 和 OPTIONAL 的简写
+    // 绑定私有字段
     CONFIGOR_BIND(json::value, User, REQUIRED(user_id), OPTIONAL(user_name));
 };
 ```
 
-允许指定与 C++ 字段名不同的 JSON 名
+允许指定与 C++ 字段名不同的 JSON 字段名
 
 ```cpp
 class User
@@ -43,6 +43,21 @@ private:
 public:
     // 为 JSON 指定不同的名称，使 User 可以接受如 {"id": 1, "name": "John"} 这样的 JSON 内容
     CONFIGOR_BIND(json::value, User, REQUIRED(user_id_, "id"), OPTIONAL(user_name_, "name"));
+};
+```
+
+宽字符类型转换时，必须指定 L 开头的字段名
+
+```cpp
+class User
+{
+private:
+    int user_id;
+    std::wstring user_name;
+
+public:
+    // 绑定到 wjson 类型，使用 L 开头的宽字符字段名
+    CONFIGOR_BIND(wjson::value, User, REQUIRED(user_id, L"user_id"), OPTIONAL(user_name, L"user_name"));
 };
 ```
 
